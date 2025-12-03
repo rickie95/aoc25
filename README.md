@@ -5,4 +5,5 @@
     - [ ] part 2
 - Day two
     - [X] part 1
-    - [ ] part 2
+    - [X] part 2
+

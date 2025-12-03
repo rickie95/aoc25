@@ -51,12 +51,35 @@ func isInvalidId(id int) bool {
 	return false
 }
 
-func findInvalidIds(start int, stop int) int {
+func isInvalidIdv2(id int) bool {
+	s_id := strconv.Itoa(id)
+
+	length := len(s_id)
+	for size := 1; size <= length/2; size++ {
+		if length%size == 0 {
+			pattern := s_id[:size]
+			repeated := strings.Repeat(pattern, length/size)
+			if repeated == s_id {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func findInvalidIds(start int, stop int, v2 bool) int {
 	sum := 0
 	for i := start; i <= stop; i++ {
-		if isInvalidId(i) {
-			sum += i
+		if v2 {
+			if isInvalidIdv2(i) {
+				sum += i
+			}
+		} else {
+			if isInvalidId(i) {
+				sum += i
+			}
 		}
+
 	}
 	return sum
 }
@@ -79,15 +102,15 @@ func main() {
 
 	ranges := strings.Split(line, ",")
 
-	sum_id := 0
+	sum_id_v1 := 0
+	sum_id_v2 := 0
 
 	for i := range ranges {
 		r, e := extractRange(ranges[i])
 		check(e)
-
-		fmt.Printf("Start: %d - Stop %d\n", r.Start, r.Stop)
-
-		sum_id += findInvalidIds(r.Start, r.Stop)
+		sum_id_v1 += findInvalidIds(r.Start, r.Stop, false)
+		sum_id_v2 += findInvalidIds(r.Start, r.Stop, true)
 	}
-	fmt.Printf("final sum: %d\n", sum_id)
+	fmt.Printf("Final sum part 1: %d\n", sum_id_v1)
+	fmt.Printf("Final sum part 2: %d\n", sum_id_v2)
 }
