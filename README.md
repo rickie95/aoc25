@@ -6,4 +6,6 @@
 - Day two
     - [X] part 1
     - [X] part 2
-
+- Day three
+    - [X] part 1
+    - [X] part 2
